@@ -1,0 +1,81 @@
+Using local Lake dependency paths for the pinned packages.
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Source scan passed.
+✔ [1349/1368] Built UCVRP.Prices
+✔ [1350/1368] Built UCVRP.Walk
+✔ [1351/1368] Built UCVRP.Tiles
+✔ [1352/1368] Built UCVRP.Arms
+✔ [1353/1368] Built UCVRP.Local
+✔ [1354/1368] Built UCVRP.Split
+✔ [1355/1368] Built UCVRP.Forest
+✔ [1356/1368] Built UCVRP.Minimum
+✔ [1357/1368] Built UCVRP.Copies
+✔ [1358/1368] Built UCVRP.Match
+✔ [1359/1368] Built UCVRP.Groups
+✔ [1360/1368] Built UCVRP.Route
+✔ [1361/1368] Built UCVRP.Proposition
+✔ [1362/1368] Built UCVRP.Ledger
+✔ [1363/1368] Built UCVRP.Main
+✔ [1364/1368] Built UCVRP.Routes
+✔ [1365/1368] Built UCVRP.Output
+✔ [1366/1368] Built UCVRP.Estimates
+✔ [1367/1368] Built UCVRP
+Build completed successfully.
+UC.Space.lemma2_routes.{u_1} {ι : Type u_1} {d : ι → ℝ} {p : List ι} {u : ℝ} (G : UC.Space ι) (hd : UC.demand d)
+  (hu : 0 ≤ u) (hu' : u ≤ 1 / 2) {i : ι} (hi : i ∈ p) :
+  ∃ R, UC.Space.Valid d p R ∧ UC.tot G.cost R ≤ G.cost p + UC.tot (G.charge d u) p - UC.bonus u (d i) * G.h i
+UC.Space.lemma3_max.{u_1} {ι : Type u_1} [Finite ι] (G : UC.Space ι) (L : ι → ℝ) (I : List ι)
+  (h : ∀ (i : ι), G.h i ≤ L i) :
+  ∃ W C,
+    G.Cover L I W ∧
+      (∀ (D : ℝ), G.Cover L I D → W ≤ D) ∧
+        G.Marked L I C ∧
+          C ≤ W ∧ ∀ (Q : List (List ι)), Q.flatten.Perm I → W ≤ UC.tot (fun l => 2 * G.cost l - UC.Space.high L l) Q
+UC.Space.lemma5_max.{u_1} {ι : Type u_1} {G : UC.Space ι} {d : ι → ℝ} {p : List ι} {u v : ℝ} {X Y Q : List (List ι)}
+  (hd : UC.demand d) (hv : 0 ≤ v) (hv' : v ≤ 1 / 2) (z : G.Candidates d u v p X Y) (hQ : UC.Space.Valid d p Q) (α : ℝ)
+  (ha : 0 ≤ α) (hb : α ≤ 1) :
+  UC.tot G.cost (G.cheaper X Y) ≤
+    2 * UC.tot G.cost Q + α * (UC.tot (G.charge d u) p - UC.tot (UC.Space.high G.h) Q - UC.tot (G.saving d u) Q) +
+      (1 - α) * (UC.tot (G.charge d v) p - UC.tot (UC.Space.high (G.reward d v)) Q)
+UC.proposition6_max.{u_1} {ι : Type u_1} (I : Finset ι) (x r : ι → ℝ) (dem : ∀ i ∈ I, 0 ≤ x i ∧ x i ≤ 1)
+  (load : ∑ i ∈ I, x i ≤ 1) (rad : ∀ i ∈ I, 0 ≤ r i ∧ r i ≤ 1) :
+  UC.b * (∑ i ∈ I, UC.price UC.a (x i) * r i - UC.peak I r - UC.pairPeak I (fun i => UC.price UC.a (x i) * r i) 1) +
+      (1 - UC.b) * (∑ i ∈ I, UC.price UC.b (x i) * r i - UC.peak I fun i => (1 + UC.bonus UC.b (x i)) * r i) ≤
+    UC.s
+UC.Space.approximation.{u_1} {ι : Type u_1} [Finite ι] (G : UC.Space ι) (d : ι → ℝ) (p : List ι)
+  (hd : ∀ (i : ι), 0 ≤ d i ∧ d i ≤ 1) (hp : p.Nodup) :
+  (∃ X Y, G.Candidates d UC.a UC.b p X Y) ∧
+    ∀ (X Y : List (List ι)),
+      G.Candidates d UC.a UC.b p X Y →
+        UC.Space.Valid d p (G.cheaper X Y) ∧
+          ∀ (Q : List (List ι)),
+            UC.Space.Valid d p Q → UC.tot G.cost (G.cheaper X Y) ≤ (51 - √1353) / 6 * UC.tot G.cost Q
+UC.Space.routeGuarantee.{u_1} {ι : Type u_1} [Finite ι] (G : UC.Space ι) (d : ι → ℝ) (p : List ι)
+  (hd : ∀ (i : ι), 0 ≤ d i ∧ d i ≤ 1) (hp : p.Nodup) :
+  ∃ B R,
+    G.Run d UC.a UC.b p B ∧
+      UC.Space.Valid d p R ∧
+        UC.tot G.cost R ≤ B ∧ ∀ (Q : List (List ι)), UC.Space.Valid d p Q → B ≤ (51 - √1353) / 6 * UC.tot G.cost Q
+'UC.Space.lemma2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.lemma2_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.lemma3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.cover_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.lemma3_cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.lemma3_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.lemma5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.lemma5_routes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.lemma5_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.proposition6' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.proposition6_max' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.proposition6_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.minimumBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.maximumMatching' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.runExists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.runBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.theorem1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.routeGuarantee' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.candidates_exist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'UC.Space.approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Checked 381 project declarations. Transitive axioms: [propext, Quot.sound, Classical.choice]
+Build and axiom audit passed.
